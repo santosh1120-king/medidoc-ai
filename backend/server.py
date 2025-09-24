@@ -76,12 +76,12 @@ async def root():
 
 @api_router.post("/analyze-document", response_model=AnalysisResponse)
 async def analyze_document(file: UploadFile = File(...)):
+    # Validate file type first
+    allowed_types = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain']
+    if file.content_type not in allowed_types:
+        raise HTTPException(status_code=400, detail="Only PDF, DOCX, and TXT files are supported")
+    
     try:
-        # Validate file type
-        allowed_types = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain']
-        if file.content_type not in allowed_types:
-            raise HTTPException(status_code=400, detail="Only PDF, DOCX, and TXT files are supported")
-        
         # Create temporary file
         with tempfile.NamedTemporaryFile(delete=False, suffix=f".{file.filename.split('.')[-1]}") as temp_file:
             content = await file.read()

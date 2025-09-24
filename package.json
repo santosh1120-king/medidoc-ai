@@ -1,0 +1,13 @@
+{
+  "name": "medidocs-ai",
+  "version": "1.0.0",
+  "description": "Health Document Analysis AI powered by Gemini 1.5 Pro",
+  "main": "index.js",
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "dev": "cd frontend && npm start"
+  },
+  "keywords": ["health", "ai", "document-analysis", "gemini", "medical"],
+  "author": "Your Name",
+  "license": "MIT"
+}

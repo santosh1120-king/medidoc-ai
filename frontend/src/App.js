@@ -389,7 +389,7 @@ function App() {
                     <Badge variant="outline" className="bg-red-50 text-red-700">Risk Assessment</Badge>
                   </div>
                 </div>
-              </CardContent>
+              </Card>
             )}
           </div>
         </div>
